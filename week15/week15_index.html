@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Week 15 - Home</title>
+</head>
+<body>
+  <h1>Week 15 – Modules</h1>
+
+  <input id="nameInput" placeholder="Your name">
+  <button id="loginBtn">Sign In</button>
+  <button id="logoutBtn">Sign Out</button>
+
+  <p id="status"></p>
+
+  <p><a href="week15_profile.html">Go to Profile</a></p>
+
+  <script type="module">
+    import { signIn, signOut, getUser } from "./userStore.js";
+
+    const nameInput = document.getElementById("nameInput");
+    const status = document.getElementById("status");
+
+    function render() {
+      const u = getUser();
+      status.textContent = u ? "Signed in as " + u.name : "Not signed in.";
+    }
+
+    document.getElementById("loginBtn").onclick = () => {
+      signIn(nameInput.value);
+      render();
+    };
+    document.getElementById("logoutBtn").onclick = () => {
+      signOut();
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>

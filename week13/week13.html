@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Week 13 - Dialog</title>
+</head>
+<body>
+  <h1>Week 13 – Dialog</h1>
+
+  <h2>13.1 Confirm Delete</h2>
+  <ul id="todoList">
+    <li>Learn HTML <button class="delBtn">X</button></li>
+    <li>Learn JS <button class="delBtn">X</button></li>
+  </ul>
+
+  <hr>
+
+  <h2>13.2 Custom Dialog</h2>
+  <button id="openDialog">Open Dialog</button>
+  <p id="greetMsg"></p>
+
+  <dialog id="nameDialog">
+    <form method="dialog">
+      <label>Your name: <input id="nameInput"></label>
+      <menu>
+        <button value="cancel">Cancel</button>
+        <button value="ok">OK</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="week13.js"></script>
+</body>
+</html>

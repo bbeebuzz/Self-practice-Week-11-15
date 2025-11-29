@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Week 15 - Profile</title>
+</head>
+<body>
+  <h1>Profile</h1>
+
+  <p id="info"></p>
+
+  <p><a href="week15_index.html">Back</a></p>
+
+  <script type="module">
+    import { getUser } from "./userStore.js";
+
+    const user = getUser();
+    document.getElementById("info").textContent =
+      user ? `User: ${user.name}, signed at: ${user.time}` :
+             "No user signed in.";
+  </script>
+</body>
+</html>
